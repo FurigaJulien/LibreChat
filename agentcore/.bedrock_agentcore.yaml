@@ -1,0 +1,30 @@
+default_agent: librechat_demo
+agents:
+  librechat_demo:
+    name: librechat_demo
+    entrypoint: /Users/jfuriga/Desktop/work/chatbot/LibreChat/agentcore/agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::067609806552:role/AmazonBedrockAgentCoreSDKRuntime-eu-central-1-13b7eb1856
+      execution_role_auto_create: false
+      account: 067609806552
+      region: eu-central-1
+      ecr_repository: 067609806552.dkr.ecr.eu-central-1.amazonaws.com/bedrock-agentcore-librechat_demo
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: librechat_demo-1WtzokD7nL
+      agent_arn: arn:aws:bedrock-agentcore:eu-central-1:067609806552:runtime/librechat_demo-1WtzokD7nL
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-librechat_demo-builder
+      execution_role: arn:aws:iam::067609806552:role/AmazonBedrockAgentCoreSDKCodeBuild-eu-central-1-13b7eb1856
+      source_bucket: bedrock-agentcore-codebuild-sources-067609806552-eu-central-1
+    authorizer_configuration: null
+    oauth_configuration: null
